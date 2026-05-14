@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-ProyectoKiosco2026_Server-7d3ab847-30aa-4eaf-8608-38cb9c826d22</UserSecretsId>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ProyectoKiosco2026.BD\ProyectoKiosco2026.BD.csproj" />
+    <ProjectReference Include="..\..\ProyectoKiosco2026.Repositorio\ProyectoKiosco2026.Repositorio.csproj" />
+    <ProjectReference Include="..\..\ProyectoKiosco2026.Shared\ProyectoKiosco2026.Shared.csproj" />
+    <ProjectReference Include="..\..\ProyectoKiosco2026.BD\ProyectoKiosco2026.BD.csproj" />
+    <ProjectReference Include="..\..\ProyectoKiosco2026.Repositorio\ProyectoKiosco2026.Repositorio.csproj" />
+    <ProjectReference Include="..\..\ProyectoKiosco2026.Shared\ProyectoKiosco2026.Shared.csproj" />
+    <ProjectReference Include="..\ProyectoKiosco2026.Server.Client\ProyectoKiosco2026.Server.Client.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.7" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+  </ItemGroup>
+
+</Project>

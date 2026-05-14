@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ProyectoKiosco2026.BD/ProyectoKiosco2026.BD.csproj" />
+  <Project Path="ProyectoKiosco2026.Repositorio/ProyectoKiosco2026.Repositorio.csproj" />
+  <Project Path="ProyectoKiosco2026.Server/ProyectoKiosco2026.Server.Client/ProyectoKiosco2026.Server.Client.csproj" />
+  <Project Path="ProyectoKiosco2026.Server/ProyectoKiosco2026.Server/ProyectoKiosco2026.Server.csproj" />
+  <Project Path="ProyectoKiosco2026.Servicio/ProyectoKiosco2026.Servicios.csproj" />
+  <Project Path="ProyectoKiosco2026.Shared/ProyectoKiosco2026.Shared.csproj" />
+</Solution>
