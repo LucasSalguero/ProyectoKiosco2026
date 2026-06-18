@@ -8,12 +8,19 @@ using ProyectoKiosco2026.Server.Client.Pages;
 using ProyectoKiosco2026.Server.Components;
 using ProyectoKiosco2026.Server.Components.Account;
 using ProyectoKiosco2026.Servicios.ServiciosHttp;
+using ProyectoKiosco2026.Shared.Constantes;
 
 
 // configura el constructor de la app
 
 var builder = WebApplication.CreateBuilder(args);
 
+var duracionCache = ConstantesGlobales.DuracionCacheEnSegundos;
+
+builder.Services.AddOutputCache(op =>
+{
+    op.DefaultExpirationTimeSpan = TimeSpan.FromSeconds(ConstantesGlobales.DuracionCacheEnSegundos);
+});
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://localhost:7043") });
 
 builder.Services.AddScoped<IHttpServicio, HttpServicio>();
@@ -89,5 +96,6 @@ app.MapRazorComponents<App>()
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
 
+app.UseOutputCache();
 app.MapControllers();
 app.Run();

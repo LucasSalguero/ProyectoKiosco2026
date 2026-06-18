@@ -1,8 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 using ProyectoKiosco2026.BD.Datos;
 using ProyectoKiosco2026.BD.Datos.Entity;
 using ProyectoKiosco2026.Repositorio.Repositorios;
+using ProyectoKiosco2026.Shared.Constantes;
 using ProyectoKiosco2026.Shared.DTO;
 
 namespace ProyectoKiosco2026.Server.Controllers
@@ -13,13 +16,20 @@ namespace ProyectoKiosco2026.Server.Controllers
     {
         private readonly AppDbContext context;
         private readonly IRepositorio<Producto> repositorio;
+        private readonly IOutputCacheStore outputCacheStore;
 
-        public ProductoController(AppDbContext context, IRepositorio<Producto> repositorio)
+
+        private const string CacheKey = "ListaProductosCache";
+
+        public ProductoController(AppDbContext context, IRepositorio<Producto> repositorio, IOutputCacheStore outputCacheStore)
         {
             this.context = context;
             this.repositorio = repositorio;
+            this.outputCacheStore = outputCacheStore;
         }
         [HttpGet("listaproducto")] //api/producto/listaproducto
+        [AllowAnonymous]
+        [OutputCache(Tags = new[] { CacheKey })]
         public async Task<ActionResult<List<ProductoListadoDTO>>> GetProductoController()
         {
             var producto = await repositorio.Select();
@@ -31,6 +41,9 @@ namespace ProyectoKiosco2026.Server.Controllers
                 {
                     return NotFound("No existe producto");
                 }
+
+            var encabezadoCache = $"public,max-age={ConstantesGlobales.DuracionCacheEnSegundos}";
+            Response.Headers["Cache-Control"] = encabezadoCache;    
             return Ok(producto);
         }
 
@@ -60,6 +73,7 @@ namespace ProyectoKiosco2026.Server.Controllers
                     Precio = DTO.Precio
                 };
                 await repositorio.Insert(producto);
+                await outputCacheStore.EvictByTagAsync(CacheKey, default);
                 await context.SaveChangesAsync();
                 return Ok(producto.Id);
 
@@ -80,6 +94,7 @@ namespace ProyectoKiosco2026.Server.Controllers
             {
                 return BadRequest("Datos no validos");
             }
+            await outputCacheStore.EvictByTagAsync(CacheKey, default);
             return Ok($"Producto con el id:{id} ha sido cambiado de precio correctamente.");
 
         }
@@ -121,6 +136,7 @@ namespace ProyectoKiosco2026.Server.Controllers
                 return NotFound($"No existe el registro con el id: {id}.");
             }
             context.Productos.Remove(entidad);
+            await outputCacheStore.EvictByTagAsync(CacheKey, default);
             await context.SaveChangesAsync();
             return Ok($"Producto con el id: {id} eliminado correctamente");
 
